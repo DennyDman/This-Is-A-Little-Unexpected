@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For KAUSHAL ❤️</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI',sans-serif;
+}
+
+body{
+  height:100vh;
+  background:linear-gradient(135deg,#ff4d6d,#ff8fa3);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:white;
+  overflow:hidden;
+}
+
+/* Flying Hearts */
+.flying-hearts{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+}
+.heart-fly{
+  position:absolute;
+  bottom:-20px;
+  font-size:20px;
+  animation:fly 6s linear infinite;
+}
+@keyframes fly{
+  to{transform:translateY(-110vh);opacity:0;}
+}
+
+/* Pages */
+.page{
+  display:none;
+  text-align:center;
+  width:90%;
+  max-width:420px;
+  background:rgba(255,255,255,0.15);
+  padding:30px;
+  border-radius:20px;
+  backdrop-filter:blur(10px);
+  z-index:1;
+}
+.page.active{display:block;}
+
+h1{margin-bottom:12px;}
+p{margin-bottom:15px;}
+
+.name{
+  font-size:20px;
+  font-weight:bold;
+}
+
+button{
+  padding:12px 26px;
+  border:none;
+  border-radius:30px;
+  font-size:16px;
+  cursor:pointer;
+  transition:.2s;
+}
+
+#yes{background:white;color:#ff4d6d;font-weight:bold;}
+#no{background:#ff1e4d;color:white;position:absolute;}
+
+.buttons{position:relative;height:120px;}
+
+.heart{
+  font-size:38px;
+  animation:pulse 1s infinite;
+}
+@keyframes pulse{
+  50%{transform:scale(1.2);}
+}
+
+.gif{
+  width:150px;
+  height:150px;
+  border-radius:12px;
+  border:2px solid white;
+  margin:10px auto;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 ONLINE BACKGROUND MUSIC -->
+<audio id="bgMusic" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<div class="flying-hearts" id="hearts"></div>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+  <div class="heart">❤️</div>
+  <div class="name">KAUSHAL ❤️</div>
+  <h1>Will You Be My Valentine?</h1>
+  <p>You make my heart skip a beat 💕</p>
+
+  <div class="buttons">
+    <button id="yes">Yes 😍</button>
+    <button id="no">No 💔</button>
+  </div>
+
+  <img class="gif" src="https://media.giphy.com/media/3o6ZsYiLhhx1gEONH6/giphy.gif">
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+  <div class="heart">💖</div>
+  <h1>Yay KAUSHAL 😍</h1>
+  <p>I knew you would say yes ❤️</p>
+  <img class="gif" src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif">
+  <button onclick="nextPage(3)">Next ➜</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+  <h1>Some Things</h1>
+  <p>Some feelings don’t need photos.</p>
+  <p>They just stay… quietly.</p>
+  <button onclick="nextPage(4)">Next ➜</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+  <div class="heart">💘</div>
+  <h1>Why You</h1>
+  <p>💖 You stand by me</p>
+  <p>💖 You make things feel simple</p>
+  <p>💖 You feel like home</p>
+  <p>💖 You make me better</p>
+  <button onclick="nextPage(5)">Next ➜</button>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page" id="page5">
+  <div class="heart">💞💞💞</div>
+  <h1>You’re Special 😘</h1>
+  <p>You are my today & all my tomorrows ✨</p>
+  <img class="gif" src="https://media.giphy.com/media/26AHONQ79FdWZhAI0/giphy.gif">
+  <button onclick="nextPage(6)">Next ➜</button>
+</div>
+
+<!-- PAGE 6 -->
+<div class="page" id="page6">
+  <div class="heart">❤️❤️❤️</div>
+  <h1>Hey KAUSHAL ❤️</h1>
+  <p>Happy Valentine’s Day 😘</p>
+  <p>I LOVE YOU ❤️</p>
+  <img class="gif" src="https://media.giphy.com/media/xT0xezQGU5xCDJuCPe/giphy.gif">
+</div>
+
+<script>
+/* flying hearts */
+const hearts=document.getElementById("hearts");
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="heart-fly";
+  h.innerHTML="❤️";
+  h.style.left=Math.random()*100+"vw";
+  hearts.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},400);
+
+/* page switch + MUSIC START */
+document.getElementById("yes").onclick=()=>{
+  document.getElementById("bgMusic").play();
+  nextPage(2);
+};
+
+function nextPage(n){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById("page"+n).classList.add("active");
+}
+
+/* NO button fun */
+const noBtn=document.getElementById("no");
+const yesBtn=document.getElementById("yes");
+noBtn.addEventListener("click",()=>{
+  noBtn.style.transform="scale(0.8)";
+  yesBtn.style.transform="scale(1.2)";
+  noBtn.style.left=Math.random()*120+"px";
+  noBtn.style.top=Math.random()*60+"px";
+});
+</script>
+
+</body>
+</html>
